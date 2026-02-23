@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -56,8 +57,9 @@ public class StateEstimationService {
     public void deleteResult(UUID resultUuid) {
         LOGGER.info("Deleting state estimation result {}", resultUuid);
 
-        var path = UriComponentsBuilder.fromPath("/results/{resultUuid}")
-            .buildAndExpand(resultUuid)
+        var path = UriComponentsBuilder.fromPath("/results")
+            .queryParam("resultsUuids", List.of(resultUuid))
+            .build()
             .toUriString();
 
         restTemplate.delete(getStateEstimationServerBaseUri() + path);

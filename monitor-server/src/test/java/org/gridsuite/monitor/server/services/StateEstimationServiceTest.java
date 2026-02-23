@@ -77,7 +77,7 @@ class StateEstimationServiceTest {
     void deleteResult() {
         server.expect(MockRestRequestMatchers.method(HttpMethod.DELETE))
             .andExpect(MockRestRequestMatchers.requestTo(
-                "http://state-estimation-server/v1/results/" + RESULT_UUID
+                "http://state-estimation-server/v1/results?resultsUuids=" + RESULT_UUID
             ))
             .andRespond(MockRestResponseCreators.withSuccess());
 
@@ -88,7 +88,7 @@ class StateEstimationServiceTest {
     void deleteResultFailed() {
         server.expect(MockRestRequestMatchers.method(HttpMethod.DELETE))
             .andExpect(MockRestRequestMatchers.requestTo(
-                "http://state-estimation-server/v1/results/" + RESULT_UUID
+                "http://state-estimation-server/v1/results?resultsUuids=" + RESULT_UUID
             ))
             .andRespond(MockRestResponseCreators.withServerError());
 
