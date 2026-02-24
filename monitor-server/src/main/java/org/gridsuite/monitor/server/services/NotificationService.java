@@ -26,6 +26,7 @@ public class NotificationService {
     public void sendProcessRunMessage(UUID caseUuid, ProcessConfig processConfig, UUID executionId) {
         String bindingName = switch (processConfig.processType()) {
             case SECURITY_ANALYSIS -> "publishRunSecurityAnalysis-out-0";
+            case STATE_ESTIMATION -> "publishRunStateEstimation-out-0";
         };
         ProcessRunMessage<?> message = new ProcessRunMessage<>(executionId, caseUuid, processConfig);
         publisher.send(bindingName, message);
